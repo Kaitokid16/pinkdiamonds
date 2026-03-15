@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - PinkDiamonds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <h2>PinkDiamonds</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" onclick="showSection('dashboard')" class="nav-item active" id="nav-dashboard">
+                <i class="fa fa-dashboard"></i> Dashboard
+            </a>
+            <a href="#" onclick="showSection('products')" class="nav-item" id="nav-products">
+                <i class="fa fa-tag"></i> Products
+            </a>
+            <a href="#" onclick="showSection('orders')" class="nav-item" id="nav-orders">
+                <i class="fa fa-shopping-bag"></i> Orders
+            </a>
+            <a href="#" onclick="showSection('categories')" class="nav-item" id="nav-categories">
+                <i class="fa fa-list"></i> Categories
+            </a>
+            <a href="../index.html" class="nav-item">
+                <i class="fa fa-home"></i> View Store
+            </a>
+            <a href="#" onclick="adminLogout()" class="nav-item" style="color:#ff6b6b;">
+                <i class="fa fa-sign-out"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- DASHBOARD -->
+        <div id="section-dashboard" class="section">
+            <h1 class="page-title">Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fa fa-shopping-bag"></i>
+                    <div>
+                        <h3 id="total-orders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa fa-clock-o"></i>
+                    <div>
+                        <h3 id="pending-orders">0</h3>
+                        <p>Pending Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa fa-tag"></i>
+                    <div>
+                        <h3 id="total-products">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa fa-money"></i>
+                    <div>
+                        <h3 id="total-revenue">EGP0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+            <h2 style="margin:30px 0 20px;">Recent Orders</h2>
+            <div id="recent-orders-list"></div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div id="section-products" class="section" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+                <h1 class="page-title" style="margin:0;">Products</h1>
+                <button onclick="showAddProduct()" class="admin-btn">
+                    <i class="fa fa-plus"></i> Add Product
+                </button>
+            </div>
+
+            <!-- ADD/EDIT FORM -->
+            <div id="product-form" style="display:none;background:#f9f9f9;padding:25px;border-radius:12px;margin-bottom:30px;">
+                <h3 id="form-title" style="margin-bottom:20px;color:#e1436d;">Add New Product</h3>
+                <input type="hidden" id="product-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="p-name" placeholder="Product name">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (EGP)</label>
+                        <input type="number" id="p-price" placeholder="Price">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="p-category">
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>In Stock</label>
+                        <select id="p-instock">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label>Description</label>
+                        <textarea id="p-description" placeholder="Product description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label>Images</label>
+                        <input type="file" id="p-images" multiple accept="image/*">
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:20px;">
+                    <button onclick="saveProduct()" class="admin-btn">Save Product</button>
+                    <button onclick="hideProductForm()" class="admin-btn-outline">Cancel</button>
+                </div>
+            </div>
+
+            <div id="products-list"></div>
+        </div>
+
+        <!-- ORDERS -->
+        <div id="section-orders" class="section" style="display:none;">
+            <h1 class="page-title">Orders</h1>
+            <div id="orders-list"></div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div id="section-categories" class="section" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+                <h1 class="page-title" style="margin:0;">Categories</h1>
+                <button onclick="showAddCategory()" class="admin-btn">
+                    <i class="fa fa-plus"></i> Add Category
+                </button>
+            </div>
+
+            <!-- ADD CATEGORY FORM -->
+            <div id="category-form" style="display:none;background:#f9f9f9;padding:25px;border-radius:12px;margin-bottom:30px;">
+                <h3 style="margin-bottom:20px;color:#e1436d;">Add New Category</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Category Name</label>
+                        <input type="text" id="cat-name" placeholder="Category name">
+                    </div>
+                    <div class="form-group">
+                        <label>Slug (URL-friendly name)</label>
+                        <input type="text" id="cat-slug" placeholder="e.g. necklaces">
+                    </div>
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label>Image URL (optional)</label>
+                        <input type="text" id="cat-image" placeholder="Image URL">
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:20px;">
+                    <button onclick="saveCategory()" class="admin-btn">Save Category</button>
+                    <button onclick="hideCategoryForm()" class="admin-btn-outline">Cancel</button>
+                </div>
+            </div>
+
+            <div id="categories-list"></div>
+        </div>
+
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

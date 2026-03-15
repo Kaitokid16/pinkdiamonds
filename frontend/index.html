@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkDiamonds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="Images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html"><img src="Images/cart.png" width="60px" height="60px"><span id="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- HERO -->
+        <div class="row">
+            <div class="col-2">
+                <h1>Give Your Self <br>A New Style!</h1>
+                <p>You Are Never Fully Dressed Without Jewelry.<br></p>
+                <a href="products.html" class="btn">Explore Now &#8594;</a>
+            </div>
+            <div class="col-2">
+                <img src="Images/image1.png" width="500px">
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURED CATEGORIES -->
+    <div class="categories">
+        <div class="small_container">
+            <div class="row" id="categories-row">
+                <!-- loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURED PRODUCTS -->
+    <div class="small_container">
+        <h2 class="tilte">Featured Products</h2>
+        <div class="row" id="featured-products">
+            <!-- loaded dynamically -->
+        </div>
+
+        <!-- LATEST PRODUCTS -->
+        <h2 class="tilte">Latest Products</h2>
+        <div class="row" id="latest-products">
+            <!-- loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> PinkDiamonds. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

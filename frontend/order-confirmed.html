@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - PinkDiamonds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="Images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html"><img src="Images/cart.png" width="60px" height="60px"><span id="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CONFIRMED -->
+    <div class="small_container">
+        <div style="text-align:center;padding:80px 0;">
+            <div style="background:#e8f5e9;width:100px;height:100px;border-radius:50%;
+                        display:flex;align-items:center;justify-content:center;margin:0 auto 30px;">
+                <i class="fa fa-check" style="font-size:50px;color:#28a745;"></i>
+            </div>
+            <h2 style="font-size:32px;margin-bottom:10px;">Order Placed Successfully!</h2>
+            <p style="color:#666;font-size:16px;margin-bottom:10px;">
+                Thank you for your order. We will contact you soon to confirm delivery.
+            </p>
+            <p style="color:#999;font-size:14px;margin-bottom:30px;" id="order-id"></p>
+            <div style="display:flex;gap:20px;justify-content:center;">
+                <a href="index.html" class="btn" style="top:0;">
+                    Continue Shopping
+                </a>
+                <a href="account.html" 
+                   style="border:1px solid #e1436d;color:#e1436d;padding:5px 30px;
+                          border-radius:30px;display:inline-block;">
+                    View My Orders
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> PinkDiamonds. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (id) {
+            document.getElementById('order-id').textContent = 'Order ID: ' + id;
+        }
+    </script>
+</body>
+</html>

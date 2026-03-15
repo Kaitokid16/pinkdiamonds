@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - PinkDiamonds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="Images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html"><img src="Images/cart.png" width="40px" height="40px"><span id="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="small_container">
+        <h2 class="tilte">Contact Us</h2>
+
+        <div class="contact-wrapper">
+
+            <!-- LEFT: INFO -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fa fa-heart"></i>
+                </div>
+                <h3>We'd love to hear from you!</h3>
+                <p>Reach out to us through any of the channels below and we'll get back to you as soon as possible.</p>
+
+                <div class="contact-item">
+                    <a href="https://wa.me/201225873826" target="_blank">
+                        <div class="contact-icon-box whatsapp">
+                            <i class="fa fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+20 12 25873826</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.instagram.com/pinkdiamonds369?igsh=bDQ2cmpzNGt4YXZ3" target="_blank">
+                        <div class="contact-icon-box instagram">
+                            <i class="fa fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@pinkdiamonds369</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.tiktok.com/@pinkdaimonds369?_r=1&_t=ZS-94hAxwauusK" target="_blank">
+                        <div class="contact-icon-box tiktok">
+                            <i class="fa fa-music"></i>
+                        </div>
+                        <div>
+                            <h4>TikTok</h4>
+                            <p>@pinkdaimonds369</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: MAP / VISUAL -->
+            <div class="contact-visual">
+                <div class="contact-visual-inner">
+                    <i class="fa fa-diamond" style="font-size:80px;color:#e1436d;opacity:0.15;"></i>
+                    <h2>PinkDiamonds</h2>
+                    <p>Your go-to destination for beautiful jewelry & accessories.</p>
+                    <p style="margin-top:15px;">📦 Cash on Delivery</p>
+                    <p>🚚 Delivery across Egypt</p>
+                    <p>💎 Quality guaranteed</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> PinkDiamonds. All rights reserved.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

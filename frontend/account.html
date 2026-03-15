@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - PinkDiamonds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="Images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html"><img src="Images/cart.png" width="60px" height="60px"><span id="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="small_container">
+        <!-- LOGIN / REGISTER FORMS -->
+        <div id="auth-section">
+            <div style="max-width:450px;margin:60px auto;">
+                <div style="display:flex;margin-bottom:30px;">
+                    <button onclick="showTab('login')" id="login-tab"
+                            style="flex:1;padding:12px;border:none;background:#e1436d;color:#fff;
+                                   font-family:Nunito;font-size:16px;cursor:pointer;border-radius:8px 0 0 8px;">
+                        Login
+                    </button>
+                    <button onclick="showTab('register')" id="register-tab"
+                            style="flex:1;padding:12px;border:none;background:#f0f0f0;color:#333;
+                                   font-family:Nunito;font-size:16px;cursor:pointer;border-radius:0 8px 8px 0;">
+                        Register
+                    </button>
+                </div>
+
+                <!-- LOGIN -->
+                <div id="login-form">
+                    <div style="display:flex;flex-direction:column;gap:15px;">
+                        <input type="email" id="login-email" placeholder="Email address"
+                               style="padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Nunito;outline:none;">
+                        <input type="password" id="login-password" placeholder="Password"
+                               style="padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Nunito;outline:none;">
+                        <p id="login-error" style="color:#dc3545;display:none;"></p>
+                        <button onclick="handleLogin()" class="btn"
+                                style="top:0;font-size:16px;padding:12px;border:none;cursor:pointer;width:100%;">
+                            Login
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REGISTER -->
+                <div id="register-form" style="display:none;">
+                    <div style="display:flex;flex-direction:column;gap:15px;">
+                        <input type="text" id="reg-name" placeholder="Full name"
+                               style="padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Nunito;outline:none;">
+                        <input type="email" id="reg-email" placeholder="Email address"
+                               style="padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Nunito;outline:none;">
+                        <input type="password" id="reg-password" placeholder="Password"
+                               style="padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Nunito;outline:none;">
+                        <p id="reg-error" style="color:#dc3545;display:none;"></p>
+                        <button onclick="handleRegister()" class="btn"
+                                style="top:0;font-size:16px;padding:12px;border:none;cursor:pointer;width:100%;">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGGED IN SECTION -->
+        <div id="user-section" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:40px 0 30px;">
+                <h2>Welcome, <span id="user-name" style="color:#e1436d;"></span>!</h2>
+                <button onclick="handleLogout()"
+                        style="border:1px solid #dc3545;color:#dc3545;background:none;
+                               padding:8px 20px;border-radius:20px;cursor:pointer;font-family:Nunito;">
+                    Logout
+                </button>
+            </div>
+            <h3 style="margin-bottom:20px;">My Orders</h3>
+            <div id="user-orders">
+                <p class="placeholder-msg">Loading orders...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> PinkDiamonds. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>
